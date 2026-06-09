@@ -1,0 +1,113 @@
+.card {
+  background: #1E293B;
+  border: 1px solid #2D3748;
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: border-color 0.2s;
+}
+
+.card:hover {
+  border-color: #334155;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.company {
+  font-size: 16px;
+  font-weight: 700;
+  color: #F1F5F9;
+}
+
+.spinner {
+  color: #6366F1;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.role {
+  font-size: 13px;
+  color: #94A3B8;
+  margin-bottom: 8px;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #64748B;
+}
+
+.notes {
+  font-size: 12px;
+  color: #64748B;
+  margin-top: 10px;
+  font-style: italic;
+  border-left: 2px solid #2D3748;
+  padding-left: 8px;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.editBtn, .deleteBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.editBtn {
+  background: #2D3748;
+  color: #94A3B8;
+}
+
+.editBtn:hover {
+  background: #334155;
+  color: #E2E8F0;
+}
+
+.deleteBtn {
+  background: #2D1B1B;
+  color: #F87171;
+}
+
+.deleteBtn:hover {
+  background: #3D1F1F;
+}

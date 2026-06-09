@@ -1,0 +1,57 @@
+.banner {
+  background: #1E293B;
+  border: 1px solid #334155;
+  border-left: 4px solid #6366F1;
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.icon {
+  font-size: 28px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.content h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #F1F5F9;
+  margin-bottom: 4px;
+}
+
+.content p {
+  font-size: 13px;
+  color: #94A3B8;
+  margin-bottom: 12px;
+}
+
+.content ol {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.content li {
+  font-size: 13px;
+  color: #94A3B8;
+  line-height: 1.5;
+}
+
+.content strong {
+  color: #E2E8F0;
+  font-weight: 600;
+}
+
+.content code {
+  background: #0F172A;
+  color: #818CF8;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: 'Fira Code', monospace;
+}
