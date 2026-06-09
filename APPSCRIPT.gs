@@ -47,7 +47,7 @@ function corsResponse(data) {
 
 function doGet(e) {
   try {
-    const action = e.parameter.action;
+    const action = (e.parameter.action || 'getAll').toString();
     if (action === 'getAll') return getAllJobs();
     return corsResponse({ error: 'Unknown action' });
   } catch (err) {

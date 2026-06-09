@@ -8,9 +8,21 @@ function checkConfig() {
   }
 }
 
+function getBaseScriptUrl() {
+  const url = new URL(SCRIPT_URL)
+  url.searchParams.delete('action')
+  return url.toString()
+}
+
+function getScriptUrl(action) {
+  const url = new URL(getBaseScriptUrl())
+  if (action) url.searchParams.set('action', action)
+  return url.toString()
+}
+
 export async function fetchJobs() {
   checkConfig()
-  const res = await fetch(`${SCRIPT_URL}?action=getAll`)
+  const res = await fetch(getScriptUrl('getAll'))
   if (!res.ok) throw new Error('Failed to fetch jobs')
   const data = await res.json()
   if (data.error) throw new Error(data.error)
@@ -19,7 +31,7 @@ export async function fetchJobs() {
 
 export async function createJob(job) {
   checkConfig()
-  const res = await fetch(SCRIPT_URL, {
+  const res = await fetch(getBaseScriptUrl(), {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain' }, // Apps Script needs text/plain for POST
     body: JSON.stringify({ action: 'create', job }),
@@ -32,7 +44,7 @@ export async function createJob(job) {
 
 export async function updateJob(id, job) {
   checkConfig()
-  const res = await fetch(SCRIPT_URL, {
+  const res = await fetch(getBaseScriptUrl(), {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain' },
     body: JSON.stringify({ action: 'update', id, job }),
@@ -45,7 +57,7 @@ export async function updateJob(id, job) {
 
 export async function deleteJob(id) {
   checkConfig()
-  const res = await fetch(SCRIPT_URL, {
+  const res = await fetch(getBaseScriptUrl(), {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain' },
     body: JSON.stringify({ action: 'delete', id }),
